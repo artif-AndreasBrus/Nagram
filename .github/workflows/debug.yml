@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev
+      - own-build
     paths-ignore:
       - '**.md'
       - '.github/**'
@@ -71,7 +72,7 @@ jobs:
           path: ${{ env.APK }}
   upload:
     name: Upload debug
-    if: github.event.inputs.upload != 'y'
+    if: github.ref != 'refs/heads/own-build' && github.event.inputs.upload != 'y'
     # The channel-publish action runs a Bot API server built on this system.
     runs-on: ubuntu-24.04
     needs:
