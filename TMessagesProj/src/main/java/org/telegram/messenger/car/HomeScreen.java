@@ -777,6 +777,7 @@ public class HomeScreen extends Screen
 
         @Override
         public void onMarkAsRead() {
+            android.util.Log.i("AutoMessengerDebug", "Template mark-as-read callback received");
             AndroidUtilities.runOnUIThread(() -> {
                 MessagesController.getInstance(currentAccount).markDialogAsRead(
                         dialogId, maxId, maxId, 0, false, 0, 0, true, 0);
@@ -786,8 +787,10 @@ public class HomeScreen extends Screen
 
         @Override
         public void onTextReply(@NonNull String text) {
+            android.util.Log.i("AutoMessengerDebug", "Template text reply callback received");
             AndroidUtilities.runOnUIThread(() -> {
                 AccountInstance ai = AccountInstance.getInstance(currentAccount);
+                android.util.Log.i("AutoMessengerDebug", "Template reply dispatch requested");
                 ai.getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(
                         text, dialogId, null, null, null, true, null, null, null, true, 0, 0, null, false));
                 MessagesController.getInstance(currentAccount).markDialogAsRead(
