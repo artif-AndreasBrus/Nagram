@@ -24,13 +24,16 @@ public class WearReplyReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        android.util.Log.i("AutoMessengerDebug", "RemoteInput receiver invoked");
         ApplicationLoader.postInitApplication();
         Bundle remoteInput = RemoteInput.getResultsFromIntent(intent);
         if (remoteInput == null) {
+            android.util.Log.w("AutoMessengerDebug", "RemoteInput bundle missing");
             return;
         }
         CharSequence text = remoteInput.getCharSequence(NotificationsController.EXTRA_VOICE_REPLY);
         if (TextUtils.isEmpty(text)) {
+            android.util.Log.w("AutoMessengerDebug", "RemoteInput reply empty");
             return;
         }
         long dialogId = intent.getLongExtra("dialog_id", 0);
@@ -39,6 +42,7 @@ public class WearReplyReceiver extends BroadcastReceiver {
         int currentAccount = intent.getIntExtra("currentAccount", 0);
         int[] voiceMsgIds = intent.getIntArrayExtra("voice_msg_ids");
         if (dialogId == 0 || maxId == 0 || !UserConfig.isValidAccount(currentAccount)) {
+            android.util.Log.w("AutoMessengerDebug", "RemoteInput routing metadata invalid");
             return;
         }
         AccountInstance accountInstance = AccountInstance.getInstance(currentAccount);
@@ -90,6 +94,7 @@ public class WearReplyReceiver extends BroadcastReceiver {
             replyToTopMsgId = new MessageObject(accountInstance.getCurrentAccount(), topicStartMessage, false, false);
         }
 
+        android.util.Log.i("AutoMessengerDebug", "RemoteInput reply dispatch requested");
         accountInstance.getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(text.toString(), dialog_id, replyToMsgId, replyToTopMsgId, null, true, null, null, null, true, 0, 0, null, false));
 
         if (voiceMsgIds != null && voiceMsgIds.length > 0) {
