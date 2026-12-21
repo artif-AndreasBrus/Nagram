@@ -18,11 +18,13 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        android.util.Log.i("AutoMessengerDebug", "Notification mark-as-read receiver invoked");
         ApplicationLoader.postInitApplication();
         long dialogId = intent.getLongExtra("dialog_id", 0);
         int maxId = intent.getIntExtra("max_id", 0);
         int currentAccount = intent.getIntExtra("currentAccount", 0);
         if (dialogId == 0 || maxId == 0 || !UserConfig.isValidAccount(currentAccount)) {
+            android.util.Log.w("AutoMessengerDebug", "Mark-as-read routing metadata invalid");
             return;
         }
         AccountInstance accountInstance = AccountInstance.getInstance(currentAccount);
